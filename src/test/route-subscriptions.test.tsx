@@ -66,6 +66,30 @@ describe("Route subscriptions", () => {
     });
   });
 
+  it("subscribes to London and shows a saved London row", async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        json({ subscriptions: [{ route: "TPE-LON", plan_name: "london", target_price: 24000 }] }),
+      )
+      .mockResolvedValueOnce(
+        json({ ok: true, route: "TPE-LON", plan_name: "london", target_price: 23000 }),
+      );
+    renderRoutes();
+
+    const london = within(screen.getByRole("article", { name: "台北 ✈ 倫敦" }));
+    expect(await london.findByText("目前目標價 NT$24,000")).toBeInTheDocument();
+    fireEvent.change(london.getByLabelText("目標價（NT$）"), { target: { value: "23000" } });
+    fireEvent.click(london.getByRole("button", { name: "更新目標價" }));
+
+    expect(await london.findByText("目前目標價 NT$23,000")).toBeInTheDocument();
+    const [, init] = fetchMock.mock.calls[1] as [string, RequestInit];
+    expect(JSON.parse(String(init.body))).toEqual({
+      email: "traveller@example.com",
+      plan_name: "london",
+      target_price: 23000,
+    });
+  });
+
   it("rejects an empty target price without calling the API", async () => {
     fetchMock.mockResolvedValue(json({ subscriptions: [] }));
     renderRoutes();

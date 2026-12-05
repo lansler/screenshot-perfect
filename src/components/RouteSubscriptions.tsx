@@ -11,9 +11,26 @@ import {
   type Subscription,
 } from "@/lib/subscriptions-api";
 
-const plans: { name: PlanName; code: string; title: string; english: string; hint: string }[] = [
+type Plan = {
+  name: PlanName;
+  code: string;
+  title: string;
+  english: string;
+  hint: string;
+  note?: string;
+};
+
+const plans: Plan[] = [
   { name: "tokyo", code: "TYO", title: "台北 ✈ 東京", english: "Taipei to Tokyo", hint: "9,000" },
   { name: "seoul", code: "SEL", title: "台北 ✈ 首爾", english: "Taipei to Seoul", hint: "6,600" },
+  {
+    name: "london",
+    code: "LON",
+    title: "台北 ✈ 倫敦",
+    english: "Taipei to London",
+    hint: "25,000",
+    note: "長程票價資料較少，會往後最多找 6 個月；出發日以通知信為準。",
+  },
 ];
 
 export function RouteSubscriptions({ email }: { email: string }) {
@@ -103,6 +120,7 @@ function PlanCard({
       </div>
       <h3>{plan.title}</h3>
       <p className="plan-english">{plan.english}</p>
+      {plan.note && <p className="plan-english">{plan.note}</p>}
       <p className="plan-status">
         {current
           ? `目前目標價 NT$${current.target_price.toLocaleString("en-US")}`

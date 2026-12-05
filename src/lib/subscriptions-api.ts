@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // Route subscriptions live in DynamoDB behind API Gateway; the browser holds no AWS credentials.
-export const planNames = ["tokyo", "seoul"] as const;
+export const planNames = ["tokyo", "seoul", "london"] as const;
 export type PlanName = (typeof planNames)[number];
 
 export const targetPriceSchema = z.coerce
