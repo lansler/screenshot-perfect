@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep reusable React components in PascalCase files; route filenames follow TanStack conventions because filenames determine route IDs.
+- Keep the public landing at /, email authentication at /auth and /signup, and private content under the pathless _authenticated layout because only that layout owns access checks.
+- Maintain one root identity-change subscriber and shared session context because competing listeners cause stale account controls and repeated navigation.
+- Fetch and update profiles through authenticated server functions with owner-scoped RLS; derive ownership from verified context, never browser input.
+- Keep display name and preferences in a single owner-only profile row, automatically created at signup, because they share access and lifecycle.
