@@ -30,8 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Keep reusable React components in PascalCase files; route filenames follow TanStack conventions because filenames determine route IDs.
-- Keep the public landing at /, email authentication at /auth and /signup, and private content under the pathless _authenticated layout because only that layout owns access checks.
+- This is a static Vite + React single-page app: no server rendering or server functions. Keep reusable React components and pages in PascalCase files; declare routes in src/routes.tsx.
+- Keep the public landing at /, email authentication at /auth and /signup, and private content behind a route loader in src/routes.tsx that checks the session.
 - Maintain one root identity-change subscriber and shared session context because competing listeners cause stale account controls and repeated navigation.
-- Fetch and update profiles through authenticated server functions with owner-scoped RLS; derive ownership from verified context, never browser input.
+- Fetch and update profiles straight from the browser with the publishable key; owner-scoped RLS is the security boundary, so never put secret keys in client code, and take the user id from the session, never form input.
 - Keep display name and preferences in a single owner-only profile row, automatically created at signup, because they share access and lifecycle.

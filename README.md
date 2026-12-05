@@ -22,3 +22,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+The dev server runs on http://localhost:8080.
+
+## Deploy
+
+The app is a static single-page app. `npm run build` writes it to `dist/`, and [vercel.json](vercel.json) sends every URL to `index.html` so deep links such as `/app` resolve in the browser. `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are read at build time. Add the deployed origin and `/reset-password` to the allowed redirect URLs in the Supabase auth settings.

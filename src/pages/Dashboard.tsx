@@ -1,21 +1,20 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { useLoaderData } from 'react-router';
+import type { User } from '@supabase/supabase-js';
 import { useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useServerFn } from '@tanstack/react-start';
 import { useState, type FormEvent } from 'react';
 import { Bell, ArrowRight, Save, Check, Globe, UserRound } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { profileQuery } from '@/lib/profile-query';
-import { updateProfile } from '@/lib/profile.functions';
-export const Route = createFileRoute('/_authenticated/app')({ loader: async ({ context }) => { await context.queryClient.ensureQueryData(profileQuery(context.user.id)); }, head: () => ({ meta: [{ title: 'Your dashboard | Flight Price Notifier' }, { name: 'description', content: 'Your flight route dashboard and account preferences.' }, { property: 'og:title', content: 'Your dashboard | Flight Price Notifier' }, { property: 'og:description', content: 'Manage your Flight Price Notifier account.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }), component: Dashboard });
-function Dashboard() {
-  const { user } = Route.useRouteContext();
+import { updateProfile } from '@/lib/profile-api';
+export function Dashboard() {
+  const { user } = useLoaderData() as { user: User };
   const { data: profile } = useSuspenseQuery(profileQuery(user.id));
   const [name, setName] = useState(profile.display_name); const [language, setLanguage] = useState<'zh-TW' | 'en'>(profile.preferences.language);
-  const queryClient = useQueryClient(); const save = useServerFn(updateProfile);
-  const mutation = useMutation({ mutationFn: save, onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); } });
-  function submit(event: FormEvent) { event.preventDefault(); mutation.mutate({ data: { display_name: name, preferences: { language } } }); }
+  const queryClient = useQueryClient();
+  const mutation = useMutation({ mutationFn: updateProfile, onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); } });
+  function submit(event: FormEvent) { event.preventDefault(); mutation.mutate({ display_name: name, preferences: { language } }); }
   return <div className="page-shell"><SiteHeader dashboard /><main className="dashboard-main">
     <span className="section-kicker">YOUR NEXT ADVENTURE</span><h1>Hi {user.email}</h1>
     <div className="dashboard-placeholder"><span className="large-icon"><Bell size={30} /></span><span className="coming-badge">COMING SOON <ArrowRight size={12} /></span>
