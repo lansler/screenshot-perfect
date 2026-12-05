@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useMatches } from "react-router";
-import hero from "@/assets/flight-twilight.jpg.asset.json";
 
 export type PageMeta = { title: string } & Record<string, string>;
 
@@ -32,7 +31,7 @@ export const pageMeta = {
     "Flight Price Notifier — 機票降價通知",
     "設定航線與目標價，機票降價就通知你。Set a route and a target price — we email you when the fare drops.",
     "設定航線與目標價，機票降價就通知你。Your budget. Your next adventure.",
-    { "twitter:card": "summary_large_image", "og:image": hero.url, "twitter:image": hero.url },
+    { "twitter:card": "summary_large_image", "og:image": "/meadow-cottage.webp", "twitter:image": "/meadow-cottage.webp" },
   ),
   signIn: page("Sign in | Flight Price Notifier", "Sign in to your Flight Price Notifier account.", "Your next trip starts here. Sign in to your account."),
   signUp: page("Create an account | Flight Price Notifier", "Create your Flight Price Notifier account with email and password.", "Get ready for your next affordable adventure."),

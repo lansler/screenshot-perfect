@@ -3,7 +3,6 @@ import { ArrowRight, Plane, Radar, Mail, CircleCheck, Sparkles } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeader';
 import { useSession } from '@/components/SessionContext';
-import hero from '@/assets/flight-twilight.jpg.asset.json';
 const features = [
  { icon: Radar, title: '盯緊熱門航線', english: 'Always-on route watching', description: '持續監控台北出發的熱門航線（東京、首爾），自動抓最低票價。' },
  { icon: Mail, title: '達標自動通知', english: 'Target-price email alerts', description: '低於你設定的目標價，就寄 email 提醒你，附上立即訂購連結。' },
@@ -12,7 +11,7 @@ const features = [
 export function Home() {
  const { user } = useSession();
  return <div className="page-shell"><SiteHeader /><main>
- <section className="hero"><img className="hero-image" src={hero.url} alt="Mount Fuji and Japan’s coastline at twilight, seen from an airplane" fetchPriority="high" /><div className="hero-content">
+ <section className="hero"><img className="hero-image" src="/meadow-cottage.webp" width={394} height={699} alt="A winding dirt path through fields of blue flowers leading to a stone cottage" fetchPriority="high" /><div className="hero-content">
  <div className="hero-eyebrow"><Sparkles size={14} />YOUR BUDGET. YOUR NEXT ADVENTURE.</div>
  <h1><span>Flight Price</span><span>Notifier</span></h1>
  <p className="hero-value">設定航線與目標價，<br className="sm:hidden" />機票降價就通知你</p>
