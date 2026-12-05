@@ -3,3 +3,5 @@
 - [x] Add email signup, signin, and signout with a protected /app dashboard.
 - [x] Include user profiles (new request), with display name and language preferences.
 - [x] Verify mobile layout and the complete account flow.
+- [x] M1: subscribe to Tokyo/Seoul with a TWD target, check fares every 30 minutes, and email alerts.
+- [ ] Verify the signed-in user on the subscriptions API (it currently trusts the supplied email).

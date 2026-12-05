@@ -2,8 +2,9 @@ import { useLoaderData } from 'react-router';
 import type { User } from '@supabase/supabase-js';
 import { useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
-import { Bell, ArrowRight, Save, Check, Globe, UserRound } from 'lucide-react';
+import { Save, Check, Globe, UserRound } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeader';
+import { RouteSubscriptions } from '@/components/RouteSubscriptions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { profileQuery } from '@/lib/profile-query';
@@ -17,9 +18,7 @@ export function Dashboard() {
   function submit(event: FormEvent) { event.preventDefault(); mutation.mutate({ display_name: name, preferences: { language } }); }
   return <div className="page-shell"><SiteHeader dashboard /><main className="dashboard-main">
     <span className="section-kicker">YOUR NEXT ADVENTURE</span><h1>Hi {user.email}</h1>
-    <div className="dashboard-placeholder"><span className="large-icon"><Bell size={30} /></span><span className="coming-badge">COMING SOON <ArrowRight size={12} /></span>
-    <h2>{profile.preferences.language === 'en' ? 'Your next trip is on the horizon.' : '下一趟旅行，值得期待。'}</h2>
-    <p>你的航線追蹤儀表板即將上線 — 下一個里程碑會加上訂閱航線的功能。</p><p className="english-copy">Your dashboard is coming soon. Route-subscription will be added in the next milestone.</p></div>
+    <RouteSubscriptions email={user.email ?? ''} />
     <section className="profile-section"><div className="profile-heading"><UserRound size={20} /><h2>Account preferences / 帳戶偏好</h2></div>
     <form className="profile-form" onSubmit={submit}><label>Display name / 顯示名稱<Input value={name} maxLength={80} onChange={e => { setName(e.target.value); mutation.reset(); }} placeholder="Your name" /></label>
     <fieldset><legend><Globe size={15} /> Preferred language / 偏好語言</legend><div className="language-options"><Button type="button" variant={language === 'zh-TW' ? 'secondary' : 'outline'} aria-pressed={language === 'zh-TW'} onClick={() => { setLanguage('zh-TW'); mutation.reset(); }}>繁體中文</Button><Button type="button" variant={language === 'en' ? 'secondary' : 'outline'} aria-pressed={language === 'en'} onClick={() => { setLanguage('en'); mutation.reset(); }}>English</Button></div></fieldset>
